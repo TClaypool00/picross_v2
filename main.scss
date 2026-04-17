@@ -1,0 +1,62 @@
+body {
+    background-color: lightblue;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+}
+
+#board {
+    margin: 0 5%;
+    height: 85vh;
+    display: grid;
+
+    .verticalGroup {
+        text-align: center;
+    }
+
+    .horizontalGroup {
+        align-content: center;
+    }
+
+    .picrossElement {
+        cursor: pointer;
+        border: 1px solid gray;
+        color: gray;
+        text-align: center;
+        align-content: center;
+
+        &.top {
+            border-top: 5px solid black;
+        }
+
+        &.left {
+            border-left: 5px solid black;
+        }
+
+        &.right {
+            border-right: 5px solid black;
+        }
+
+        &.bottom {
+            border-bottom: 5px solid black;
+        }
+
+        &.fill {
+            background-color: rgb(22, 48, 119);
+        }
+
+        &:not(.fill) {
+            background-color: rgb(255, 255, 255);
+        }
+    }
+    
+}
+
+@media only screen and (max-height: 700px) {
+    #board {
+        margin-bottom: 3%;
+    }
+}
