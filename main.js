@@ -13,6 +13,7 @@ let numberOfGuesses = 0;
 let gameEnded = false;
 let numArray = [];
 let globalArray = [];
+let divString;
 
 async function readFile() {
     return fetch('./app.json')
@@ -30,36 +31,36 @@ async function readFile() {
 
 function addElementClasses(picrossElement, a, b, boardOption) {
     if (a === 0) {
-        picrossElement.classList.add('top');
+        picrossElement.classList.add(valueJSON.classNames.top);
         if (b === 1) {
-            picrossElement.classList.add('left');
+            picrossElement.classList.add(valueJSON.classNames.left);
         } else if (b === boardOption.height) {
-            picrossElement.classList.add('right');
+            picrossElement.classList.add(valueJSON.classNames.right);
         }
     } else if (b === 1) {
-        picrossElement.classList.add('left');
+        picrossElement.classList.add(valueJSON.classNames.left);
         if (a === boardOption.height - 1) {
-            picrossElement.classList.add('bottom');
+            picrossElement.classList.add(valueJSON.classNames.bottom);
         }
     } else if (b === boardOption.height) {
-        picrossElement.classList.add('right');
+        picrossElement.classList.add(valueJSON.classNames.right);
         if (a === boardOption.height - 1) {
-            picrossElement.classList.add('bottom');
+            picrossElement.classList.add(valueJSON.classNames.bottom);
         }
     } else if (a === boardOption.height - 1) {
-        picrossElement.classList.add('bottom');
+        picrossElement.classList.add(valueJSON.classNames.bottom);
     }
 }
 
 function setupClickListener(picrossElement, fillSquare) {
-    picrossElement.addEventListener('click', (e) => {
+    picrossElement.addEventListener(valueJSON.eventTypes.click, (e) => {
         e.preventDefault();
 
-        if (!gameEnded && !picrossElement.classList.contains('fill')) {
+        if (!gameEnded && !picrossElement.classList.contains(valueJSON.classNames.fill)) {
             if (fillSquare) {
-                picrossElement.classList.add('fill');
+                picrossElement.classList.add(valueJSON.classNames.fill);
             } else {
-                picrossElement.innerHTML = 'X';
+                picrossElement.innerHTML = valueJSON.xString;
                 wrongGuesses += 1;
             }
 
@@ -71,15 +72,15 @@ function setupClickListener(picrossElement, fillSquare) {
 }
 
 function setupContextMenuListener(picrossElement, fillSquare) {
-    picrossElement.addEventListener('contextmenu', (e) => {
+    picrossElement.addEventListener(valueJSON.eventTypes.contextMenu, (e) => {
         e.preventDefault();
 
-        if (!gameEnded && picrossElement.innerHTML === '') {
+        if (!gameEnded && picrossElement.innerHTML === valueJSON.emptyString) {
             if (fillSquare) {
-                picrossElement.classList.add('fill');
+                picrossElement.classList.add(valueJSON.classNames.fill);
                 wrongGuesses += 1;
             } else {
-                picrossElement.innerHTML = 'X';
+                picrossElement.innerHTML = valueJSON.xString;
             }
 
             numberOfGuesses += 1;
@@ -90,9 +91,9 @@ function setupContextMenuListener(picrossElement, fillSquare) {
 }
 
 function generateBoard(boardOption) {
-    const containerDiv = document.createElement('div');
+    const containerDiv = document.createElement(divString);
     containerDiv.classList.add('container')
-    const boardDiv = document.createElement('div');
+    const boardDiv = document.createElement(divString);
     boardDiv.id = boardOption.className;
     autoString = valueJSON.emptyString;
 
@@ -106,14 +107,12 @@ function generateBoard(boardOption) {
             autoString += valueJSON.spaceString;
         }
 
-        
-
         for (let b = 0; b < boardOption.height + 1; b++) {
-            const picrossElement = document.createElement('div');
+            const picrossElement = document.createElement(divString);
 
             if (b > 0 && a < boardOption.height) {
                 numberOfElements += 1;
-                picrossElement.classList.add('picrossElement');
+                picrossElement.classList.add(valueJSON.classNames.picrossElement);
                 addElementClasses(picrossElement, a, b, boardOption);
                 
                 let fillSquare = Math.floor(Math.random() * 2) == 1;
@@ -124,9 +123,9 @@ function generateBoard(boardOption) {
                 setupClickListener(picrossElement, fillSquare);
                 setupContextMenuListener(picrossElement, fillSquare);
             } else if (b === 0) {
-                picrossElement.classList.add('horizonalGroup')
+                picrossElement.classList.add(valueJSON.classNames.horizontalGroup);
             } else {
-                picrossElement.classList.add('verticalGroup')
+                picrossElement.classList.add(valueJSON.classNames.verticalGroup);
             }
 
             boardDiv.appendChild(picrossElement);
@@ -148,7 +147,7 @@ function endGame() {
 }
 
 function populateHorizontalGroups()  {
-    const horizontalGroups = document.getElementsByClassName('horizonalGroup');
+    const horizontalGroups = document.getElementsByClassName(valueJSON.classNames.horizontalGroup);
     let count = 0;
 
     for (let a = 0; a < globalArray.length; a++) {
@@ -164,7 +163,7 @@ function populateHorizontalGroups()  {
             }
 
             if (((nextElement !== undefined && nextElement === false) || nextElement === undefined) && count > 0) {
-                horizontalGroups[a].innerHTML += count + '';
+                horizontalGroups[a].innerHTML += count + valueJSON.spaceString;
             }
             
         }
@@ -173,7 +172,7 @@ function populateHorizontalGroups()  {
 }
 
 function populateVerticalGroups() {
-    const verticalGroups = document.getElementsByClassName('verticalGroup');
+    const verticalGroups = document.getElementsByClassName(valueJSON.classNames.verticalGroup);
     let count = 0;
 
     for (let a = 0; a < globalArray[0].length; a++) {
@@ -194,7 +193,7 @@ function populateVerticalGroups() {
             }
 
             if (((nextElement !== undefined && nextElement === false) || nextElement === undefined) && count > 0) {
-                verticalGroups[a].innerHTML += count + '<br />';
+                verticalGroups[a].innerHTML += count + valueJSON.htmlElements.break;
             }
         }
 
@@ -205,6 +204,7 @@ function populateVerticalGroups() {
 document.addEventListener('DOMContentLoaded', async () => {
     valueJSON = await readFile();
     const title = valueJSON.title;
+    divString = valueJSON.htmlElements.div;
 
     document.title = title;
     const ttileH1 = document.createElement('h1');
