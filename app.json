@@ -17,7 +17,8 @@
     },
     "htmlElements": {
         "div": "div",
-        "break": "<br />"
+        "break": "<br />",
+        "h1": "h1"
     },
     "classNames": {
         "picrossElement": "picrossElement",

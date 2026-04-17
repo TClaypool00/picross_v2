@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     divString = valueJSON.htmlElements.div;
 
     document.title = title;
-    const ttileH1 = document.createElement('h1');
+    const ttileH1 = document.createElement(valueJSON.htmlElements.h1);
     ttileH1.innerHTML = title;
 
     document.body.appendChild(ttileH1);
