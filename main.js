@@ -5,6 +5,9 @@ Game Logic:
 
 */
 
+//TODO: Add timer
+//TODO: [numberOfElements] should only be incremented when the element is a fill square, not an x square. This will allow for more accurate stats on the game, such as percentage of correct guesses and average number of guesses per game.
+
 let valueJSON;
 let autoString;
 let wrongGuesses = 0;
