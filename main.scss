@@ -8,55 +8,86 @@ h1 {
     text-align: center;
 }
 
-#board {
-    margin: 0 5%;
-    height: 85vh;
-    display: grid;
+.container {
+    display: flex;
+    gap: 10px;
 
-    .verticalGroup {
-        text-align: center;
+    .containerChild {
+        flex: 1;
+        margin: 0 5%;
     }
 
-    .horizontalGroup {
-        align-content: center;
-    }
-
-    .picrossElement {
-        cursor: pointer;
-        border: 1px solid gray;
-        color: gray;
-        text-align: center;
-        align-content: center;
-
-        &.top {
-            border-top: 5px solid black;
-        }
-
-        &.left {
-            border-left: 5px solid black;
-        }
-
-        &.right {
-            border-right: 5px solid black;
-        }
-
-        &.bottom {
-            border-bottom: 5px solid black;
-        }
-
-        &.fill {
-            background-color: rgb(22, 48, 119);
-        }
-
-        &:not(.fill) {
-            background-color: rgb(255, 255, 255);
-        }
-    }
-    
-}
-
-@media only screen and (max-height: 700px) {
     #board {
-        margin-bottom: 3%;
+        height: 79vh;
+        display: grid;
+        width: 50vw;
+
+        .verticalGroup {
+            text-align: center;
+        }
+
+        .horizonalGroup {
+            align-content: center;
+            text-align: center;
+        }
+
+        .picrossElement {
+            cursor: pointer;
+            border: 1px solid gray;
+            color: gray;
+            text-align: center;
+            align-content: center;
+
+            &.top {
+                border-top: 5px solid black;
+            }
+
+            &.left {
+                border-left: 5px solid black;
+            }
+
+            &.right {
+                border-right: 5px solid black;
+            }
+
+            &.bottom {
+                border-bottom: 5px solid black;
+            }
+
+            &.fill {
+                background-color: rgb(22, 48, 119);
+            }
+
+            &:not(.fill) {
+                background-color: rgb(255, 255, 255);
+            }
+        }
+    }
+
+    #timer {
+        text-align: center;
+        font-size: 130%;
+    }
+
+    #buttonsContainer {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 5%;
+
+        .button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: rgb(22, 48, 119);
+            color: white;
+            border: none;
+            border-radius: 5px;
+
+            &:hover {
+                background-color: rgb(30, 60, 150);
+            }
+        }
     }
 }

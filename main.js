@@ -16,7 +16,10 @@ let numberOfGuesses = 0;
 let gameEnded = false;
 let numArray = [];
 let globalArray = [];
-let divString;
+let divString = '';
+let timer;
+let seconds = 0;
+let timerDiv;
 
 async function readFile() {
     return fetch('./app.json')
@@ -93,11 +96,11 @@ function setupContextMenuListener(picrossElement, fillSquare) {
     });
 }
 
-function generateBoard(boardOption) {
-    const containerDiv = document.createElement(divString);
-    containerDiv.classList.add('container')
+function generateBoard(boardOption, containerDiv) {
+    containerDiv.classList.add(valueJSON.classNames.container);
     const boardDiv = document.createElement(divString);
     boardDiv.id = boardOption.className;
+    boardDiv.classList.add(valueJSON.classNames.containerChild);
     autoString = valueJSON.emptyString;
 
     containerDiv.appendChild(boardDiv)
@@ -204,6 +207,70 @@ function populateVerticalGroups() {
     }
 }
 
+function startTimer() {
+    timer = setInterval(() => {
+        seconds += valueJSON.timer.interval;
+        timerDiv.innerHTML = formatTime(seconds);
+    }, valueJSON.timer.intervalTime);
+}
+
+function stopTimer() {
+    clearInterval(timer);
+}
+
+function resetTimer() {
+    stopTimer();
+    seconds = valueJSON.timer.initialSeconds;
+    timerDiv.innerHTML = formatTime(seconds);
+}
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / valueJSON.timer.secondsInMinute);
+    const remainingSeconds = seconds % valueJSON.timer.secondsInMinute;
+
+    return `${minutes}:${remainingSeconds < valueJSON.timer.lessThanTenSeconds ? valueJSON.timer.initialSeconds : valueJSON.emptyString}${remainingSeconds}`;
+}
+
+function createGameOptions(containerDiv) {
+    const optionsDiv = document.createElement(divString);
+    optionsDiv.id = valueJSON.ids.options;
+    optionsDiv.classList.add(valueJSON.classNames.containerChild);
+
+
+    timerDiv = document.createElement(divString);
+    timerDiv.id = valueJSON.ids.timer;
+    timerDiv.innerHTML = formatTime(seconds);
+
+    const buttonsContainer = document.createElement(divString);
+    buttonsContainer.id = valueJSON.ids.buttonsContainer;
+
+    const startButton = document.createElement(valueJSON.htmlElements.button);
+    startButton.id = valueJSON.ids.startButton;
+    startButton.innerHTML = valueJSON.timer.buttons.start;
+    startButton.classList.add(valueJSON.classNames.button);
+    startButton.addEventListener(valueJSON.eventTypes.click, startTimer);
+
+    const resetButton = document.createElement(valueJSON.htmlElements.button);
+    resetButton.id = valueJSON.ids.resetButton;
+    resetButton.innerHTML = valueJSON.timer.buttons.reset;
+    resetButton.classList.add(valueJSON.classNames.button);
+    resetButton.addEventListener(valueJSON.eventTypes.click, resetTimer);
+
+    const stopButton = document.createElement(valueJSON.htmlElements.button);
+    stopButton.id = valueJSON.ids.stopButton;
+    stopButton.innerHTML = valueJSON.timer.buttons.stop;
+    stopButton.classList.add(valueJSON.classNames.button);
+    stopButton.addEventListener(valueJSON.eventTypes.click, stopTimer);
+
+    buttonsContainer.appendChild(startButton);
+    buttonsContainer.appendChild(stopButton);
+    buttonsContainer.appendChild(resetButton);
+
+    optionsDiv.appendChild(timerDiv);
+    optionsDiv.appendChild(buttonsContainer);
+    containerDiv.appendChild(optionsDiv);
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     valueJSON = await readFile();
     const title = valueJSON.title;
@@ -215,7 +282,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.body.appendChild(ttileH1);
 
-    generateBoard(valueJSON.board);
+    const containerDiv = document.createElement(divString);
+
+    generateBoard(valueJSON.board, containerDiv);
     populateHorizontalGroups();
     populateVerticalGroups();
+    createGameOptions(containerDiv);
 });

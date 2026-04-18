@@ -18,20 +18,44 @@
     "htmlElements": {
         "div": "div",
         "break": "<br />",
-        "h1": "h1"
+        "h1": "h1",
+        "button": "button"
     },
     "classNames": {
         "picrossElement": "picrossElement",
-        "horizontalGroup": "horizonalGroup'",
+        "horizontalGroup": "horizonalGroup",
         "verticalGroup": "verticalGroup",
         "fill": "fill",
         "top": "top",
         "bottom": "bottom",
         "left": "left",
-        "right": "right"
+        "right": "right",
+        "container": "container",
+        "containerChild": "containerChild",
+        "button": "button"
     },
     "eventTypes": {
         "click": "click",
         "contextMenu": "contextmenu"
+    },
+    "ids": {
+        "timer": "timer",
+        "buttonsContainer": "buttonsContainer",
+        "options": "options",
+        "startButton": "startButton",
+        "resetButton": "resetButton",
+        "stopButton": "stopButton"
+    },
+    "timer": {
+        "initialSeconds": 0,
+        "intervalTime": 1000,
+        "lessThanTenSeconds": 10,
+        "secondsInMinute": 60,
+        "interval": 1,
+        "buttons": {
+            "start": "Start Timer",
+            "reset": "Reset Timer",
+            "stop": "Stop Timer"
+        }
     }
 }
