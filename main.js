@@ -20,6 +20,11 @@ let divString = '';
 let timer;
 let seconds = 0;
 let timerDiv;
+let startButton;
+let stopButton;
+let resetButton;
+let buttonsContainer;
+let optionsDiv;
 
 async function readFile() {
     return fetch('./app.json')
@@ -70,6 +75,11 @@ function setupClickListener(picrossElement, fillSquare) {
                 wrongGuesses += 1;
             }
 
+            if (numberOfGuesses === 0 && timer === undefined)  {
+                startTimer();
+                generateOptionButtons(false, true, true);
+            }
+
             numberOfGuesses += 1;
         }
 
@@ -87,6 +97,11 @@ function setupContextMenuListener(picrossElement, fillSquare) {
                 wrongGuesses += 1;
             } else {
                 picrossElement.innerHTML = valueJSON.xString;
+            }
+
+            if (numberOfGuesses === 0 && timer === undefined)  {
+                startTimer();
+                generateOptionButtons(false, true, true);
             }
 
             numberOfGuesses += 1;
@@ -149,6 +164,7 @@ function generateBoard(boardOption, containerDiv) {
 function endGame() {
     if (numberOfGuesses === numberOfElements) {
         gameEnded = true;
+        stopTimer();
     }
 }
 
@@ -212,10 +228,14 @@ function startTimer() {
         seconds += valueJSON.timer.interval;
         timerDiv.innerHTML = formatTime(seconds);
     }, valueJSON.timer.intervalTime);
+
+    generateOptionButtons(false, true, true);
 }
 
 function stopTimer() {
     clearInterval(timer);
+
+    generateOptionButtons(true, false, true);
 }
 
 function resetTimer() {
@@ -231,8 +251,66 @@ function formatTime(seconds) {
     return `${minutes}:${remainingSeconds < valueJSON.timer.lessThanTenSeconds ? valueJSON.timer.initialSeconds : valueJSON.emptyString}${remainingSeconds}`;
 }
 
+function generateOptionButtons(enableStartButton, enableStopButton, enableResetButton) {
+    if (!buttonsContainer)  {
+        buttonsContainer = document.createElement(divString);
+        buttonsContainer.id = valueJSON.ids.buttonsContainer;
+    }
+
+    if (enableStartButton !== undefined) {
+        if (enableStartButton === true && !startButton) {
+            startButton = document.createElement(valueJSON.htmlElements.button);
+            startButton.id = valueJSON.ids.startButton;
+            startButton.innerHTML = valueJSON.timer.buttons.start;
+            startButton.classList.add(valueJSON.classNames.button);
+            startButton.addEventListener(valueJSON.eventTypes.click, startTimer);
+            buttonsContainer.appendChild(startButton);
+        } else if (enableStartButton === false && startButton) {
+            startButton.removeEventListener(valueJSON.eventTypes.click, startTimer);
+            startButton.remove();
+            startButton = undefined;
+        }
+    }
+
+    if (enableResetButton !== undefined) {
+        if (enableResetButton === true && !resetButton) {
+            resetButton = document.createElement(valueJSON.htmlElements.button);
+            resetButton.id = valueJSON.ids.resetButton;
+            resetButton.innerHTML = valueJSON.timer.buttons.reset;
+            resetButton.classList.add(valueJSON.classNames.button);
+            resetButton.addEventListener(valueJSON.eventTypes.click, resetTimer);
+            buttonsContainer.appendChild(resetButton);
+        } else if (enableResetButton === false && resetButton) {
+            resetButton.removeEventListener(valueJSON.eventTypes.click, resetTimer);
+            resetButton.remove();
+            resetButton = undefined;
+        }
+    }
+
+    if (enableStopButton !== undefined) {
+        console.log(enableStopButton, stopButton);
+
+        if (enableStopButton === true && !stopButton) {
+            stopButton = document.createElement(valueJSON.htmlElements.button);
+            stopButton.id = valueJSON.ids.stopButton;
+            stopButton.innerHTML = valueJSON.timer.buttons.stop;
+            stopButton.classList.add(valueJSON.classNames.button);
+            stopButton.addEventListener(valueJSON.eventTypes.click, stopTimer);
+            buttonsContainer.appendChild(stopButton);
+        } else if (enableStopButton === false && stopButton) {
+            stopButton.removeEventListener(valueJSON.eventTypes.click, stopTimer);
+            stopButton.remove();
+            stopButton = undefined;
+        }
+    }
+
+    if (buttonsContainer) {
+        optionsDiv.appendChild(buttonsContainer);
+    }
+}
+
 function createGameOptions(containerDiv) {
-    const optionsDiv = document.createElement(divString);
+    optionsDiv = document.createElement(divString);
     optionsDiv.id = valueJSON.ids.options;
     optionsDiv.classList.add(valueJSON.classNames.containerChild);
 
@@ -241,33 +319,7 @@ function createGameOptions(containerDiv) {
     timerDiv.id = valueJSON.ids.timer;
     timerDiv.innerHTML = formatTime(seconds);
 
-    const buttonsContainer = document.createElement(divString);
-    buttonsContainer.id = valueJSON.ids.buttonsContainer;
-
-    const startButton = document.createElement(valueJSON.htmlElements.button);
-    startButton.id = valueJSON.ids.startButton;
-    startButton.innerHTML = valueJSON.timer.buttons.start;
-    startButton.classList.add(valueJSON.classNames.button);
-    startButton.addEventListener(valueJSON.eventTypes.click, startTimer);
-
-    const resetButton = document.createElement(valueJSON.htmlElements.button);
-    resetButton.id = valueJSON.ids.resetButton;
-    resetButton.innerHTML = valueJSON.timer.buttons.reset;
-    resetButton.classList.add(valueJSON.classNames.button);
-    resetButton.addEventListener(valueJSON.eventTypes.click, resetTimer);
-
-    const stopButton = document.createElement(valueJSON.htmlElements.button);
-    stopButton.id = valueJSON.ids.stopButton;
-    stopButton.innerHTML = valueJSON.timer.buttons.stop;
-    stopButton.classList.add(valueJSON.classNames.button);
-    stopButton.addEventListener(valueJSON.eventTypes.click, stopTimer);
-
-    buttonsContainer.appendChild(startButton);
-    buttonsContainer.appendChild(stopButton);
-    buttonsContainer.appendChild(resetButton);
-
     optionsDiv.appendChild(timerDiv);
-    optionsDiv.appendChild(buttonsContainer);
     containerDiv.appendChild(optionsDiv);
 }
 
