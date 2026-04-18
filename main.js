@@ -160,6 +160,7 @@ function generateBoard(boardOption, containerDiv) {
 function endGame() {
     if (timer && numberOfGuesses === numberOfElements) {
         stopTimer();
+        showEndGameMessage();
     }
 }
 
@@ -319,6 +320,19 @@ function resetGame() {
 
     wrongGuesses = 0;
     numberOfGuesses = 0;
+}
+
+function showEndGameMessage() {
+    const overLayDiv = document.createElement(divString);
+    overLayDiv.id = 'endGameDiv';
+    overLayDiv.classList.add('overlay');
+
+    const popupDiv = document.createElement(divString);
+    popupDiv.classList.add('popup');
+    popupDiv.innerHTML = `Congratulations! You completed the puzzle in ${formatTime(seconds)} with ${wrongGuesses} wrong guesses!`;
+
+    overLayDiv.appendChild(popupDiv);
+    document.body.appendChild(overLayDiv);
 }
 
 function createGameOptions(containerDiv) {
