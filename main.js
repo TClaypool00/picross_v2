@@ -5,8 +5,6 @@ Game Logic:
 
 */
 
-//TODO: [numberOfElements] should only be incremented when the element is a fill square, not an x square. This will allow for more accurate stats on the game, such as percentage of correct guesses and average number of guesses per game.
-
 let valueJSON;
 let autoString;
 let wrongGuesses = 0;
@@ -73,12 +71,11 @@ function setupClickListener(picrossElement, fillSquare) {
         if (timer && !picrossElement.classList.contains(valueJSON.classNames.fill)) {
             if (fillSquare) {
                 picrossElement.classList.add(valueJSON.classNames.fill);
+                numberOfGuesses += 1;
             } else {
                 picrossElement.innerHTML = valueJSON.xString;
                 wrongGuesses += 1;
             }
-
-            numberOfGuesses += 1;
         }
 
         endGame();
@@ -101,8 +98,6 @@ function setupContextMenuListener(picrossElement, fillSquare) {
             } else {
                 picrossElement.innerHTML = valueJSON.xString;
             }
-
-            numberOfGuesses += 1;
         }
 
         endGame();
@@ -130,11 +125,14 @@ function generateBoard(boardOption, containerDiv) {
             const picrossElement = document.createElement(divString);
 
             if (b > 0 && a < boardOption.height) {
-                numberOfElements += 1;
                 picrossElement.classList.add(valueJSON.classNames.picrossElement);
                 addElementClasses(picrossElement, a, b, boardOption);
                 
                 let fillSquare = Math.floor(Math.random() * 2) == 1;
+
+                if (fillSquare === true) {
+                    numberOfElements += 1;
+                }
 
                 numArray.push(fillSquare);
 
@@ -160,7 +158,7 @@ function generateBoard(boardOption, containerDiv) {
 }
 
 function endGame() {
-    if (numberOfGuesses === numberOfElements) {
+    if (timer && numberOfGuesses === numberOfElements) {
         stopTimer();
     }
 }
