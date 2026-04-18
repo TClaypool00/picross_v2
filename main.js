@@ -231,7 +231,7 @@ function startTimer() {
 
 function stopTimer() {
     clearInterval(timer);
-    timer = null;
+    timer = undefined;
 
     generateOptionButtons(true, false, true);
 }
@@ -240,6 +240,7 @@ function resetTimer() {
     stopTimer();
     seconds = valueJSON.timer.initialSeconds;
     timerDiv.innerHTML = formatTime(seconds);
+    resetGame();
 }
 
 function formatTime(seconds) {
@@ -303,6 +304,23 @@ function generateOptionButtons(enableStartButton, enableStopButton, enableResetB
     if (buttonsContainer) {
         optionsDiv.appendChild(buttonsContainer);
     }
+}
+
+function resetGame() {
+    const picrossElements = document.getElementsByClassName(valueJSON.classNames.picrossElement);
+
+    for (let i = 0; i < picrossElements.length; i++) {
+        const element = picrossElements[i];
+        
+        if (element.classList.contains(valueJSON.classNames.fill)) {
+            element.classList.remove(valueJSON.classNames.fill);
+        }
+
+        element.innerHTML = valueJSON.emptyString;
+    }
+
+    wrongGuesses = 0;
+    numberOfGuesses = 0;
 }
 
 function createGameOptions(containerDiv) {
