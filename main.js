@@ -343,7 +343,13 @@ function showEndGameMessage() {
     popupDiv.classList.add('popup');
     popupDiv.innerHTML = `Congratulations! You completed the puzzle in ${formatTime(seconds)} with ${wrongGuesses} wrong guesses!`;
 
+    const startOverButton = document.createElement(valueJSON.htmlElements.button);
+    startOverButton.id = valueJSON.ids.startOverButton;
+    startOverButton.innerHTML = valueJSON.startOverButton.text;
+    startOverButton.classList.add(valueJSON.classNames.button);
+
     overLayDiv.appendChild(popupDiv);
+    popupDiv.appendChild(startOverButton);
     document.body.appendChild(overLayDiv);
 }
 

@@ -44,7 +44,8 @@
         "options": "options",
         "startButton": "startButton",
         "resetButton": "resetButton",
-        "stopButton": "stopButton"
+        "stopButton": "stopButton",
+        "startOverButton": "startOverButton"
     },
     "timer": {
         "initialSeconds": 0,
@@ -57,5 +58,8 @@
             "reset": "Reset",
             "stop": "Stop"
         }
+    },
+    "startOverButton" : {
+        "text" : "Start Over"
     }
 }
