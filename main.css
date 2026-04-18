@@ -14,6 +14,18 @@ h1 {
 .container .containerChild {
   margin: 0 5%;
 }
+.container .button {
+  padding: 3%;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: rgb(22, 48, 119);
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.container .button:hover {
+  background-color: rgb(30, 60, 150);
+}
 .container #board {
   height: 60vh;
   display: grid;
@@ -62,18 +74,6 @@ h1 {
   justify-content: center;
   margin-top: 5%;
 }
-.container #buttonsContainer .button {
-  padding: 3%;
-  font-size: 16px;
-  cursor: pointer;
-  background-color: rgb(22, 48, 119);
-  color: white;
-  border: none;
-  border-radius: 5px;
-}
-.container #buttonsContainer .button:hover {
-  background-color: rgb(30, 60, 150);
-}
 
 .overlay {
   position: fixed;
@@ -100,11 +100,11 @@ h1 {
 
 /* Media query for screens larger than 650px. i.e. phones turned landscape */
 @media screen and (min-width: 650px) {
+  .container .button {
+    padding: 1%;
+  }
   .container #buttonsContainer {
     margin-top: 1%;
-  }
-  .container #buttonsContainer .button {
-    padding: 1%;
   }
 }
 /* Media query for screens larger than 750px. i.e. tablets */
@@ -118,7 +118,7 @@ h1 {
   .container #buttonsContainer {
     margin-top: 2%;
   }
-  .container #buttonsContainer .button {
+  .container .button {
     padding: 2%;
     font-size: 142%;
   }
