@@ -5,7 +5,6 @@ Game Logic:
 
 */
 
-//TODO: Add timer
 //TODO: [numberOfElements] should only be incremented when the element is a fill square, not an x square. This will allow for more accurate stats on the game, such as percentage of correct guesses and average number of guesses per game.
 
 let valueJSON;
@@ -13,7 +12,6 @@ let autoString;
 let wrongGuesses = 0;
 let numberOfElements = 0;
 let numberOfGuesses = 0;
-let gameEnded = false;
 let numArray = [];
 let globalArray = [];
 let divString = '';
@@ -67,17 +65,17 @@ function setupClickListener(picrossElement, fillSquare) {
     picrossElement.addEventListener(valueJSON.eventTypes.click, (e) => {
         e.preventDefault();
 
-        if (!gameEnded && !picrossElement.classList.contains(valueJSON.classNames.fill)) {
+        if (numberOfGuesses === 0 && timer === undefined)  {
+            startTimer();
+            generateOptionButtons(false, true, true);
+        }
+
+        if (timer && !picrossElement.classList.contains(valueJSON.classNames.fill)) {
             if (fillSquare) {
                 picrossElement.classList.add(valueJSON.classNames.fill);
             } else {
                 picrossElement.innerHTML = valueJSON.xString;
                 wrongGuesses += 1;
-            }
-
-            if (numberOfGuesses === 0 && timer === undefined)  {
-                startTimer();
-                generateOptionButtons(false, true, true);
             }
 
             numberOfGuesses += 1;
@@ -91,17 +89,17 @@ function setupContextMenuListener(picrossElement, fillSquare) {
     picrossElement.addEventListener(valueJSON.eventTypes.contextMenu, (e) => {
         e.preventDefault();
 
-        if (!gameEnded && picrossElement.innerHTML === valueJSON.emptyString) {
+        if (numberOfGuesses === 0 && timer === undefined)  {
+            startTimer();
+            generateOptionButtons(false, true, true);
+        }
+
+        if (timer && picrossElement.innerHTML === valueJSON.emptyString) {
             if (fillSquare) {
                 picrossElement.classList.add(valueJSON.classNames.fill);
                 wrongGuesses += 1;
             } else {
                 picrossElement.innerHTML = valueJSON.xString;
-            }
-
-            if (numberOfGuesses === 0 && timer === undefined)  {
-                startTimer();
-                generateOptionButtons(false, true, true);
             }
 
             numberOfGuesses += 1;
@@ -163,7 +161,6 @@ function generateBoard(boardOption, containerDiv) {
 
 function endGame() {
     if (numberOfGuesses === numberOfElements) {
-        gameEnded = true;
         stopTimer();
     }
 }
@@ -234,6 +231,7 @@ function startTimer() {
 
 function stopTimer() {
     clearInterval(timer);
+    timer = null;
 
     generateOptionButtons(true, false, true);
 }
@@ -288,8 +286,6 @@ function generateOptionButtons(enableStartButton, enableStopButton, enableResetB
     }
 
     if (enableStopButton !== undefined) {
-        console.log(enableStopButton, stopButton);
-
         if (enableStopButton === true && !stopButton) {
             stopButton = document.createElement(valueJSON.htmlElements.button);
             stopButton.id = valueJSON.ids.stopButton;
