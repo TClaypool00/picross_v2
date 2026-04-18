@@ -161,6 +161,7 @@ function endGame() {
     if (timer && numberOfFilledSquares === numberOfElements) {
         stopTimer();
         showEndGameMessage();
+        finishGame();
     }
 }
 
@@ -322,6 +323,17 @@ function resetGame() {
     numberOfFilledSquares = 0;
 }
 
+function finishGame() {
+    const picrossElements = document.getElementsByClassName(valueJSON.classNames.picrossElement);
+    for (let i = 0; i < picrossElements.length; i++) {
+        const element = picrossElements[i];
+
+        if (!element.classList.contains(valueJSON.classNames.fill) && element.innerHTML === valueJSON.emptyString) {
+            element.innerHTML = valueJSON.xString;
+        }
+    }
+}
+
 function showEndGameMessage() {
     const overLayDiv = document.createElement(divString);
     overLayDiv.id = 'endGameDiv';
@@ -348,6 +360,7 @@ function createGameOptions(containerDiv) {
     optionsDiv.appendChild(timerDiv);
     containerDiv.appendChild(optionsDiv);
 }
+
 
 document.addEventListener('DOMContentLoaded', async () => {
     valueJSON = await readFile();
