@@ -9,7 +9,7 @@ let valueJSON;
 let autoString;
 let wrongGuesses = 0;
 let numberOfElements = 0;
-let numberOfGuesses = 0;
+let numberOfFilledSquares = 0;
 let numArray = [];
 let globalArray = [];
 let divString = '';
@@ -63,7 +63,7 @@ function setupClickListener(picrossElement, fillSquare) {
     picrossElement.addEventListener(valueJSON.eventTypes.click, (e) => {
         e.preventDefault();
 
-        if (numberOfGuesses === 0 && timer === undefined)  {
+        if (numberOfFilledSquares === 0 && timer === undefined)  {
             startTimer();
             generateOptionButtons(false, true, true);
         }
@@ -71,7 +71,7 @@ function setupClickListener(picrossElement, fillSquare) {
         if (timer && !picrossElement.classList.contains(valueJSON.classNames.fill)) {
             if (fillSquare) {
                 picrossElement.classList.add(valueJSON.classNames.fill);
-                numberOfGuesses += 1;
+                numberOfFilledSquares += 1;
             } else {
                 picrossElement.innerHTML = valueJSON.xString;
                 wrongGuesses += 1;
@@ -86,7 +86,7 @@ function setupContextMenuListener(picrossElement, fillSquare) {
     picrossElement.addEventListener(valueJSON.eventTypes.contextMenu, (e) => {
         e.preventDefault();
 
-        if (numberOfGuesses === 0 && timer === undefined)  {
+        if (timer === undefined)  {
             startTimer();
             generateOptionButtons(false, true, true);
         }
@@ -158,7 +158,7 @@ function generateBoard(boardOption, containerDiv) {
 }
 
 function endGame() {
-    if (timer && numberOfGuesses === numberOfElements) {
+    if (timer && numberOfFilledSquares === numberOfElements) {
         stopTimer();
         showEndGameMessage();
     }
@@ -319,7 +319,7 @@ function resetGame() {
     }
 
     wrongGuesses = 0;
-    numberOfGuesses = 0;
+    numberOfFilledSquares = 0;
 }
 
 function showEndGameMessage() {
