@@ -53,9 +53,9 @@
         "secondsInMinute": 60,
         "interval": 1,
         "buttons": {
-            "start": "Start Timer",
-            "reset": "Reset Timer",
-            "stop": "Stop Timer"
+            "start": "Start",
+            "reset": "Reset",
+            "stop": "Stop"
         }
     }
 }
