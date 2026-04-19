@@ -116,8 +116,36 @@ h1 {
     }
 }
 
+#firstScreen {
+    display: block;
+
+    #boardDemension {
+        display: inherit;
+    }
+
+    .button {
+        padding: 5%;
+    }
+
+    select, input {
+        margin-bottom: 5%;
+    }
+}
+
+select, input {
+    border: none;
+    width: 100%;
+    padding: 2%;
+    max-width: 500px;
+    border-radius: 20px;
+}
+
 /* Media query for screens larger than 650px. i.e. phones turned landscape */
 @media screen and (min-width: 650px) {
+    #firstScreen .button {
+        padding: 2%;
+    }
+
     .button {
         padding: 1%;
     }
@@ -154,6 +182,19 @@ h1 {
 
 /* Media query for screens larger than 1350px. i.e. desktops and laptops */
 @media screen and (min-width: 1350px) {
+    #firstScreen {
+        .button {
+            padding: 1%;
+            margin-top: 3%;
+        }
+
+        select, input {
+            margin-bottom: 1%;
+            padding: 1%;
+            max-width: 320px;
+        }
+    }
+
     .button {
         font-size: 108%;
         margin-top: 5%;
@@ -165,7 +206,7 @@ h1 {
 
         .containerChild {
             flex: 1;
-            margin: initial;
+            margin: 0 2%;
         }
 
         #timer {
