@@ -52,6 +52,7 @@ function firstScreenLoad(containerDiv) {
 
     const selectList = document.createElement(valueJSON.htmlElements.select);
     selectList.name = valueJSON.boardDemension.name;
+    selectList.id = valueJSON.boardDemension.name;
 
     if (!errorDiv) {
         errorDiv = document.createElement(divString);
@@ -133,7 +134,7 @@ function determineBoardDimensions(selectedValue, firstScreenDiv)  {
         customDemensionsDiv.innerHTML += valueJSON.xString;
 
         customDemensionsDiv.appendChild(boardHeightInput);
-        firstScreenDiv.firstElementChild.after(customDemensionsDiv);
+        firstScreenDiv.children[1].after(customDemensionsDiv);
     } else {
         if (customDemensionsDiv) {
             customDemensionsDiv.remove();
