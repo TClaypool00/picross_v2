@@ -4,6 +4,7 @@
     "emptyString": "",
     "autoString": "auto",
     "xString": "X",
+    "splitDemenisionValue": " X ",
     "board": {
         "length": 5,
         "height": 5,
@@ -46,7 +47,10 @@
         "container": "container",
         "containerChild": "containerChild",
         "button": "button",
-        "input": "input"
+        "input": "input",
+        "error": "error",
+        "overlay": "overlay",
+        "popup": "popup"
     },
     "eventTypes": {
         "click": "click",
@@ -62,7 +66,13 @@
         "stopButton": "stopButton",
         "startOverButton": "startOverButton",
         "firstScreen": "firstScreen",
-        "customDemensionsDiv": "customDemensionsDiv"
+        "customDemensionsDiv": "customDemensionsDiv",
+        "boardLength": "boardLength",
+        "endGameDiv": "endGameDiv"
+    },
+    "names": {
+        "boardHeight": "boardHeight",
+        "preMadePuzzles": "preMadePuzzles"
     },
     "timer": {
         "initialSeconds": 0,
@@ -79,8 +89,21 @@
     "startOverButton" : {
         "text" : "Start Over"
     },
+    "submitButton": {
+        "text" : "Submit"
+    },
     "inputTypes": {
         "number": "number"
+    },
+    "endGame": {
+        "texts": [
+            "Congratulations! You completed the puzzle in ",
+            " with ",
+            " wrong ",
+            "guess",
+            "guesses",
+            "!"
+        ]
     },
     "customPuzzles": [
             {

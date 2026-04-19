@@ -73,7 +73,7 @@ function firstScreenLoad(containerDiv) {
 
     if (!errorDiv) {
         errorDiv = document.createElement(divString);
-        errorDiv.classList.add('error');
+        errorDiv.classList.add(valueJSON.classNames.error);
     }
 
     valueJSON.boardDemension.options.forEach(option => {
@@ -91,7 +91,7 @@ function firstScreenLoad(containerDiv) {
     });
 
     const submitButton = document.createElement(valueJSON.htmlElements.button);
-    submitButton.innerHTML = 'Submit';
+    submitButton.innerHTML = valueJSON.submitButton.text
     submitButton.classList.add(valueJSON.classNames.button);
 
     submitButton.addEventListener(valueJSON.eventTypes.click, (e) => {
@@ -101,7 +101,7 @@ function firstScreenLoad(containerDiv) {
             determineBoardDimensions(selectList.value, firstScreenDiv);
         }
 
-        boardLengthInput = document.getElementById('boardLength');
+        boardLengthInput = document.getElementById(valueJSON.ids.boardLength);
 
         if (errorDiv && errorDiv.innerHTML === valueJSON.emptyString && selectList.value === valueJSON.boardDemension.options[3].Value) {
             validateSubmit(boardLengthInput.value);
@@ -149,15 +149,15 @@ function determineBoardDimensions(selectedValue, firstScreenDiv)  {
         customDemensionsDiv = document.createElement(divString);
         customDemensionsDiv.id = valueJSON.ids.customDemensionsDiv;
 
-        boardLengthInput = document.createElement('input');
-        boardLengthInput.name = 'boardLength';
+        boardLengthInput = document.createElement(valueJSON.htmlElements.input);
+        boardLengthInput.name = valueJSON.ids.boardLength;
         boardLengthInput.type = valueJSON.inputTypes.number;
         boardLengthInput.placeholder = valueJSON.boardDemension.placeholders.length;
         boardLengthInput.classList.add(valueJSON.classNames.input);
-        boardLengthInput.id = 'boardLength';
+        boardLengthInput.id = valueJSON.ids.boardLength;
 
         const boardHeightInput = document.createElement(valueJSON.htmlElements.input);
-        boardHeightInput.name = 'boardHeight';
+        boardHeightInput.name = valueJSON.names.boardHeight;
         boardHeightInput.type = valueJSON.inputTypes.number;
         boardHeightInput.placeholder = valueJSON.boardDemension.placeholders.height;
         boardHeightInput.classList.add(valueJSON.classNames.input);
@@ -175,8 +175,8 @@ function determineBoardDimensions(selectedValue, firstScreenDiv)  {
             customDemensionsDiv = undefined;
         }
 
-        preMadePuzzlesSelect = document.createElement('select');
-        preMadePuzzlesSelect.name = 'Pre-Made Puzzles';
+        preMadePuzzlesSelect = document.createElement(valueJSON.htmlElements.select);
+        preMadePuzzlesSelect.name = valueJSON.names.preMadePuzzles;
         valueJSON.customPuzzles.forEach(option => {
             const optionElement = document.createElement(valueJSON.htmlElements.option);
             optionElement.innerHTML = option.name;
@@ -197,7 +197,7 @@ function determineBoardDimensions(selectedValue, firstScreenDiv)  {
             preMadePuzzlesSelect = undefined;
         }
 
-        const dimensions = selectedValue.split(' X ');
+        const dimensions = selectedValue.split(valueJSON.splitDemenisionValue);
         boardLength = Number(dimensions[0]);
         boardHeight = Number(dimensions[1]);
     }
@@ -488,12 +488,20 @@ function setupContextMenuListener(picrossElement, fillSquare) {
 //#region Game Option Functions
 function showEndGameMessage() {
     const overLayDiv = document.createElement(divString);
-    overLayDiv.id = 'endGameDiv';
-    overLayDiv.classList.add('overlay');
+    overLayDiv.id = valueJSON.ids.endGameDiv;
+    overLayDiv.classList.add(valueJSON.classNames.overlay);
 
     const popupDiv = document.createElement(divString);
-    popupDiv.classList.add('popup');
-    popupDiv.innerHTML = `Congratulations! You completed the puzzle in ${formatTime(seconds)} with ${wrongGuesses} wrong guesses!`;
+    popupDiv.classList.add(valueJSON.classNames.popup);
+    popupDiv.innerHTML = `${valueJSON.endGame.texts[0]}${formatTime(seconds)}${valueJSON.endGame.texts[1]}${wrongGuesses}${valueJSON.endGame.texts[2]}`;
+
+    if (wrongGuesses === 1) {
+        popupDiv.innerHTML += `${valueJSON.endGame.texts[3]}`;
+    } else {
+        popupDiv.innerHTML += `${valueJSON.endGame.texts[4]}`;
+    }
+
+    popupDiv.innerHTML += `${valueJSON.endGame.texts[5]}`
 
     const startOverButton = document.createElement(valueJSON.htmlElements.button);
     startOverButton.id = valueJSON.ids.startOverButton;
