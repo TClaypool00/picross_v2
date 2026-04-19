@@ -10,7 +10,7 @@
         "className": "board"
     },
     "boardDemension": {
-        "options": [{ "Value": "5 X 5", "Text": "5 X 5" }, { "Value": "6 X 6", "Text" : "6 X 6"}, { "Text": "Random", "Value" : "Random"}, { "Text": "Custom", "Value" : "Custom"}],
+        "options": [{ "Value": "5 X 5", "Text": "5 X 5" }, { "Value": "6 X 6", "Text" : "6 X 6"}, { "Text": "Random", "Value" : "Random"}, { "Text": "Custom", "Value" : "Custom"}, { "Text": "Pre-made Puzzles", "Value": "Pre-made Puzzles" }],
         "name": "boardDemension",
         "maxLength": 15,
         "maxHeight": 15,
@@ -81,5 +81,32 @@
     },
     "inputTypes": {
         "number": "number"
-    }
+    },
+    "customPuzzles": [
+            {
+                "name": "Duck",
+                "dimensions": "8 X 9",
+                "puzzleArray": [
+                [false, true, true, true, false, false, false, false],
+                [true, true, false, true, false, false, false, false],
+                [false, true, true, true, false, false, true, true],
+                [false, false, true, true, false, false, true, true],
+                [false, false, true, true, true, true, true, true],
+                [true, false, true, true, true, true, true, false],
+                [true, true, true, true, true, true, false, false],
+                [false, false, false, false, true, false, false, false]
+                ]
+            },
+            {
+                "name": "Question Mark",
+                "dimensions": "5 X 10",
+                "puzzleArray": [
+                    [false, false, true, true, false],
+                    [true, true, true, true, true],
+                    [true, true, false, true, true],
+                    [false, false, false, true, false],
+                    [false, false, true, true, false]
+                ]
+            }
+        ]
 }

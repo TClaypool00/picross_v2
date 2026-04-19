@@ -27,6 +27,7 @@ let customDemensionsDiv;
 let containerDiv;
 let boardLengthInput;
 let errorDiv;
+let preMadePuzzlesSelect;
 
 //#region File Handling
 async function readFile() {
@@ -80,7 +81,7 @@ function firstScreenLoad(containerDiv) {
     submitButton.addEventListener(valueJSON.eventTypes.click, (e) => {
         e.preventDefault();
 
-        if (boardLengthInput === undefined && (boardHeight === 0 || boardLength === 0)) {
+        if (boardLengthInput === undefined && preMadePuzzlesSelect === undefined && (boardHeight === 0 || boardLength === 0)) {
             determineBoardDimensions(selectList.value, firstScreenDiv);
         }
 
@@ -88,6 +89,13 @@ function firstScreenLoad(containerDiv) {
 
         if (errorDiv && errorDiv.innerHTML === valueJSON.emptyString && selectList.value === valueJSON.boardDemension.options[3].Value) {
             validateSubmit(boardLengthInput.value);
+        }
+
+        if (selectList.value === valueJSON.boardDemension.options[4].Value) {
+            const item = valueJSON.customPuzzles.find(cp => cp.name === preMadePuzzlesSelect.value);
+            boardLength = item.puzzleArray[0].length;
+            boardHeight = item.puzzleArray.length;
+            globalArray = item.puzzleArray;
         }
 
         if (errorDiv && errorDiv.innerHTML === valueJSON.emptyString) {
@@ -109,9 +117,19 @@ function determineBoardDimensions(selectedValue, firstScreenDiv)  {
             customDemensionsDiv = undefined;
         }
 
+        if (preMadePuzzlesSelect) {
+            preMadePuzzlesSelect.remove();
+            preMadePuzzlesSelect = undefined;
+        }
+
         boardLength = Math.floor(Math.random() * (valueJSON.boardDemension.maxLength - valueJSON.boardDemension.minLength + 1)) + valueJSON.boardDemension.minLength;
         boardHeight = boardLength;
     } else if (selectedValue === valueJSON.boardDemension.options[3].Value) {
+        if (preMadePuzzlesSelect) {
+            preMadePuzzlesSelect.remove();
+            preMadePuzzlesSelect = undefined;
+        }
+
         customDemensionsDiv = document.createElement(divString);
         customDemensionsDiv.id = valueJSON.ids.customDemensionsDiv;
 
@@ -135,10 +153,32 @@ function determineBoardDimensions(selectedValue, firstScreenDiv)  {
 
         customDemensionsDiv.appendChild(boardHeightInput);
         firstScreenDiv.children[1].after(customDemensionsDiv);
+    } else if (selectedValue === valueJSON.boardDemension.options[4].Value) {
+        if (customDemensionsDiv) {
+            customDemensionsDiv.remove();
+            customDemensionsDiv = undefined;
+        }
+
+        preMadePuzzlesSelect = document.createElement('select');
+        preMadePuzzlesSelect.name = 'Pre-Made Puzzles';
+        valueJSON.customPuzzles.forEach(option => {
+            const optionElement = document.createElement(valueJSON.htmlElements.option);
+            optionElement.innerHTML = option.name;
+            optionElement.value = option.name;
+            preMadePuzzlesSelect.appendChild(optionElement);
+        });
+
+        firstScreenDiv.children[1].after(preMadePuzzlesSelect);
+
     } else {
         if (customDemensionsDiv) {
             customDemensionsDiv.remove();
             customDemensionsDiv = undefined;
+        }
+
+        if (preMadePuzzlesSelect) {
+            preMadePuzzlesSelect.remove();
+            preMadePuzzlesSelect = undefined;
         }
 
         const dimensions = selectedValue.split(' X ');
@@ -163,7 +203,11 @@ function validateSubmit(input) {
 
 //#region Second Screen Load Functions
 function secondScreenLoad(containerDiv) {
-    generateBoard(valueJSON.board, containerDiv);
+    if (globalArray.length === 0) {
+        generateBoard(valueJSON.board, containerDiv);
+    } else {
+        generatePremadePuzzleBoard(valueJSON.board, containerDiv);
+    }
     populateHorizontalGroups();
     populateVerticalGroups();
     createGameOptions(containerDiv);
@@ -249,6 +293,49 @@ function generateBoard(boardOption, containerDiv) {
         if (numArray.length > 0) {
             globalArray.push(numArray);
             numArray = [];
+        }
+    }
+
+    boardDiv.style.gridTemplateColumns = autoString;
+}
+
+function generatePremadePuzzleBoard(boardOption, containerDiv) {
+    containerDiv.classList.add(valueJSON.classNames.container);
+    const boardDiv = document.createElement(divString);
+    boardDiv.id = boardOption.className;
+    boardDiv.classList.add(valueJSON.classNames.containerChild);
+    autoString = valueJSON.emptyString;
+
+    containerDiv.appendChild(boardDiv);
+
+    for (let a = 0; a < boardLength + 1; a++) {
+        autoString += valueJSON.autoString;
+
+        if (a !== boardLength+ 1) {
+            autoString += valueJSON.spaceString;
+        }
+
+        for (let b = 0; b < boardHeight + 1; b++) {
+            const picrossElement = document.createElement(divString);
+
+            if (b > 0 && a < boardHeight) {
+                const arrayItem = globalArray[a][b - 1];
+                picrossElement.classList.add(valueJSON.classNames.picrossElement);
+                addElementClasses(picrossElement, a, b, boardOption);
+
+                if (arrayItem === true) {
+                    numberOfElements += 1;
+                }
+
+                setupClickListener(picrossElement, arrayItem);
+                setupContextMenuListener(picrossElement, arrayItem);
+            } else if (b === 0) {
+                picrossElement.classList.add(valueJSON.classNames.horizontalGroup);
+            } else {
+                picrossElement.classList.add(valueJSON.classNames.verticalGroup);
+            }
+
+            boardDiv.appendChild(picrossElement);
         }
     }
 
