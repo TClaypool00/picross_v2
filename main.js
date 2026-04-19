@@ -5,29 +5,45 @@ Game Logic:
 
 */
 
+//#region Global Variables
+//#region JSON Objects
 let valueJSON;
+//#endregion
+
+//#region Strings
 let autoString;
+let divString = '';
+//#endregion
+
+//#region Numbers
 let wrongGuesses = 0;
 let numberOfElements = 0;
 let numberOfFilledSquares = 0;
-let numArray = [];
-let globalArray = [];
-let divString = '';
 let timer;
 let seconds = 0;
+let boardHeight = 0;
+let boardLength = 0;
+//#endregion
+
+//#region  Arrays
+let numArray = [];
+let globalArray = [];
+//#endregion
+
+//#region  HTML Elements
 let timerDiv;
 let startButton;
 let stopButton;
 let resetButton;
 let buttonsContainer;
 let optionsDiv;
-let boardHeight = 0;
-let boardLength = 0;
 let customDemensionsDiv;
 let containerDiv;
 let boardLengthInput;
 let errorDiv;
 let preMadePuzzlesSelect;
+//#endregion
+//#endregion
 
 //#region File Handling
 async function readFile() {
