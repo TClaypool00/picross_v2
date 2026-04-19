@@ -102,7 +102,7 @@ h1 {
 #firstScreen {
   display: block;
 }
-#firstScreen #boardDemension {
+#firstScreen select {
   display: inherit;
 }
 #firstScreen .button {
