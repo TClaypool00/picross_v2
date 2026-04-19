@@ -10,16 +10,29 @@
         "className": "board"
     },
     "boardDemension": {
-        "options": [{ "Value": "", "Text": "Please select a value" }, { "Value": "5 X 5", "Text": "5 X 5" }, { "Value": "6 X 6", "Text" : "6 X 6"}, { "Text": "Random", "Value" : "Random"}],
+        "options": [{ "Value": "5 X 5", "Text": "5 X 5" }, { "Value": "6 X 6", "Text" : "6 X 6"}, { "Text": "Random", "Value" : "Random"}, { "Text": "Custom", "Value" : "Custom"}],
+        "name": "boardDemension",
+        "maxLength": 15,
+        "maxHeight": 15,
+        "minLength": 5,
+        "minHeight": 5,
         "errors": {
-            "emptyValue": "Please select a value"
+            "nonNumeric": "Length must be numeric value.",
+            "outOfRange": "Length must be between 5 and 15."
+        },
+        "placeholders": {
+            "length": "Length (e.g. 10)",
+            "height": "Height (e.g. 10)"
         }
     },
     "htmlElements": {
         "div": "div",
         "break": "<br />",
         "h1": "h1",
-        "button": "button"
+        "button": "button",
+        "select": "select",
+        "option": "option",
+        "input": "input"
     },
     "classNames": {
         "picrossElement": "picrossElement",
@@ -32,11 +45,13 @@
         "right": "right",
         "container": "container",
         "containerChild": "containerChild",
-        "button": "button"
+        "button": "button",
+        "input": "input"
     },
     "eventTypes": {
         "click": "click",
-        "contextMenu": "contextmenu"
+        "contextMenu": "contextmenu",
+        "change": "change"
     },
     "ids": {
         "timer": "timer",
@@ -45,7 +60,9 @@
         "startButton": "startButton",
         "resetButton": "resetButton",
         "stopButton": "stopButton",
-        "startOverButton": "startOverButton"
+        "startOverButton": "startOverButton",
+        "firstScreen": "firstScreen",
+        "customDemensionsDiv": "customDemensionsDiv"
     },
     "timer": {
         "initialSeconds": 0,
@@ -61,5 +78,8 @@
     },
     "startOverButton" : {
         "text" : "Start Over"
+    },
+    "inputTypes": {
+        "number": "number"
     }
 }

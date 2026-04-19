@@ -21,6 +21,12 @@ let stopButton;
 let resetButton;
 let buttonsContainer;
 let optionsDiv;
+let boardHeight = 0;
+let boardLength = 0;
+let customDemensionsDiv;
+let containerDiv;
+let boardLengthInput;
+let errorDiv;
 
 //#region File Handling
 async function readFile() {
@@ -35,6 +41,131 @@ async function readFile() {
         .then(data => {
             return data;
         });
+}
+//#endregion
+
+//#region First Screen Load Functions
+function firstScreenLoad(containerDiv) {
+    const firstScreenDiv = document.createElement(divString);
+    firstScreenDiv.id = valueJSON.ids.firstScreen;
+    firstScreenDiv.classList.add(valueJSON.classNames.containerChild);
+
+    const selectList = document.createElement(valueJSON.htmlElements.select);
+    selectList.name = valueJSON.boardDemension.name;
+
+    if (!errorDiv) {
+        errorDiv = document.createElement(divString);
+        errorDiv.classList.add('error');
+    }
+
+    valueJSON.boardDemension.options.forEach(option => {
+        const optionElement = document.createElement(valueJSON.htmlElements.option);
+        optionElement.innerHTML = option.Text;
+        optionElement.value = option.Value;
+        selectList.appendChild(optionElement);
+
+    });
+
+    selectList.addEventListener(valueJSON.eventTypes.change, (e) => {
+        const selectedValue = e.target.value
+
+        determineBoardDimensions(selectedValue, firstScreenDiv);
+    });
+
+    const submitButton = document.createElement(valueJSON.htmlElements.button);
+    submitButton.innerHTML = 'Submit';
+    submitButton.classList.add(valueJSON.classNames.button);
+
+    submitButton.addEventListener(valueJSON.eventTypes.click, (e) => {
+        e.preventDefault();
+
+        if (boardLengthInput === undefined && (boardHeight === 0 || boardLength === 0)) {
+            determineBoardDimensions(selectList.value, firstScreenDiv);
+        }
+
+        boardLengthInput = document.getElementById('boardLength');
+
+        if (errorDiv && errorDiv.innerHTML === valueJSON.emptyString && selectList.value === valueJSON.boardDemension.options[3].Value) {
+            validateSubmit(boardLengthInput.value);
+        }
+
+        if (errorDiv && errorDiv.innerHTML === valueJSON.emptyString) {
+            containerDiv.innerHTML = valueJSON.emptyString;
+            secondScreenLoad(containerDiv);
+        }
+    });
+    
+    firstScreenDiv.appendChild(errorDiv);
+    firstScreenDiv.appendChild(selectList);
+    firstScreenDiv.appendChild(submitButton);
+    containerDiv.appendChild(firstScreenDiv);
+}
+
+function determineBoardDimensions(selectedValue, firstScreenDiv)  {
+    if (selectedValue === valueJSON.boardDemension.options[2].Value) {
+        if (customDemensionsDiv) {
+            customDemensionsDiv.remove();
+            customDemensionsDiv = undefined;
+        }
+
+        boardLength = Math.floor(Math.random() * (valueJSON.boardDemension.maxLength - valueJSON.boardDemension.minLength + 1)) + valueJSON.boardDemension.minLength;
+        boardHeight = boardLength;
+    } else if (selectedValue === valueJSON.boardDemension.options[3].Value) {
+        customDemensionsDiv = document.createElement(divString);
+        customDemensionsDiv.id = valueJSON.ids.customDemensionsDiv;
+
+        boardLengthInput = document.createElement('input');
+        boardLengthInput.name = 'boardLength';
+        boardLengthInput.type = valueJSON.inputTypes.number;
+        boardLengthInput.placeholder = valueJSON.boardDemension.placeholders.length;
+        boardLengthInput.classList.add(valueJSON.classNames.input);
+        boardLengthInput.id = 'boardLength';
+
+        const boardHeightInput = document.createElement(valueJSON.htmlElements.input);
+        boardHeightInput.name = 'boardHeight';
+        boardHeightInput.type = valueJSON.inputTypes.number;
+        boardHeightInput.placeholder = valueJSON.boardDemension.placeholders.height;
+        boardHeightInput.classList.add(valueJSON.classNames.input);
+        boardHeightInput.disabled = true;
+
+        customDemensionsDiv.appendChild(boardLengthInput);
+
+        customDemensionsDiv.innerHTML += valueJSON.xString;
+
+        customDemensionsDiv.appendChild(boardHeightInput);
+        firstScreenDiv.firstElementChild.after(customDemensionsDiv);
+    } else {
+        if (customDemensionsDiv) {
+            customDemensionsDiv.remove();
+            customDemensionsDiv = undefined;
+        }
+
+        const dimensions = selectedValue.split(' X ');
+        boardLength = Number(dimensions[0]);
+        boardHeight = Number(dimensions[1]);
+    }
+}
+
+function validateSubmit(input) {
+    errorDiv.innerHTML = valueJSON.emptyString;
+
+    if (Number.isNaN(input)) {
+        errorDiv.innerHTML = valueJSON.boardDemension.errors.nonNumeric;
+    } else if (Number(input) < 5 || Number(input) > 15) {
+        errorDiv.innerHTML = valueJSON.boardDemension.errors.outOfRange;
+    } else {
+        boardHeight = Number(input);
+        boardLength = boardHeight;
+    }
+}
+//#endregion
+
+//#region Second Screen Load Functions
+function secondScreenLoad(containerDiv) {
+    generateBoard(valueJSON.board, containerDiv);
+    populateHorizontalGroups();
+    populateVerticalGroups();
+    createGameOptions(containerDiv);
 }
 //#endregion
 
@@ -78,20 +209,19 @@ function generateBoard(boardOption, containerDiv) {
     boardDiv.classList.add(valueJSON.classNames.containerChild);
     autoString = valueJSON.emptyString;
 
-    containerDiv.appendChild(boardDiv)
-    document.body.appendChild(containerDiv);
+    containerDiv.appendChild(boardDiv);
 
-    for (let a = 0; a < boardOption.length + 1; a++) {
+    for (let a = 0; a < boardLength + 1; a++) {
         autoString += valueJSON.autoString;
 
-        if (a !== boardOption.length + 1) {
+        if (a !== boardLength+ 1) {
             autoString += valueJSON.spaceString;
         }
 
-        for (let b = 0; b < boardOption.height + 1; b++) {
+        for (let b = 0; b < boardHeight + 1; b++) {
             const picrossElement = document.createElement(divString);
 
-            if (b > 0 && a < boardOption.height) {
+            if (b > 0 && a < boardHeight) {
                 picrossElement.classList.add(valueJSON.classNames.picrossElement);
                 addElementClasses(picrossElement, a, b, boardOption);
                 
@@ -140,7 +270,7 @@ function populateHorizontalGroups()  {
                 count = 0;
             }
 
-            if (((nextElement !== undefined && nextElement === false) || nextElement === undefined) && count > 0) {
+            if (horizontalGroups[a] && ((nextElement !== undefined && nextElement === false) || nextElement === undefined) && count > 0) {
                 horizontalGroups[a].innerHTML += count + valueJSON.spaceString;
             }
             
@@ -170,7 +300,7 @@ function populateVerticalGroups() {
                 count = 0;
             }
 
-            if (((nextElement !== undefined && nextElement === false) || nextElement === undefined) && count > 0) {
+            if (verticalGroups[a] && ((nextElement !== undefined && nextElement === false) || nextElement === undefined) && count > 0) {
                 verticalGroups[a].innerHTML += count + valueJSON.htmlElements.break;
             }
         }
@@ -185,20 +315,20 @@ function addElementClasses(picrossElement, a, b, boardOption) {
         picrossElement.classList.add(valueJSON.classNames.top);
         if (b === 1) {
             picrossElement.classList.add(valueJSON.classNames.left);
-        } else if (b === boardOption.height) {
+        } else if (b === boardHeight) {
             picrossElement.classList.add(valueJSON.classNames.right);
         }
     } else if (b === 1) {
         picrossElement.classList.add(valueJSON.classNames.left);
-        if (a === boardOption.height - 1) {
+        if (a === boardHeight - 1) {
             picrossElement.classList.add(valueJSON.classNames.bottom);
         }
-    } else if (b === boardOption.height) {
+    } else if (b === boardHeight) {
         picrossElement.classList.add(valueJSON.classNames.right);
-        if (a === boardOption.height - 1) {
+        if (a === boardHeight - 1) {
             picrossElement.classList.add(valueJSON.classNames.bottom);
         }
-    } else if (a === boardOption.height - 1) {
+    } else if (a === boardHeight - 1) {
         picrossElement.classList.add(valueJSON.classNames.bottom);
     }
 }
@@ -239,6 +369,7 @@ function setupContextMenuListener(picrossElement, fillSquare) {
             if (fillSquare) {
                 picrossElement.classList.add(valueJSON.classNames.fill);
                 wrongGuesses += 1;
+                numberOfFilledSquares += 1;
             } else {
                 picrossElement.innerHTML = valueJSON.xString;
             }
@@ -264,6 +395,21 @@ function showEndGameMessage() {
     startOverButton.id = valueJSON.ids.startOverButton;
     startOverButton.innerHTML = valueJSON.startOverButton.text;
     startOverButton.classList.add(valueJSON.classNames.button);
+
+    startOverButton.addEventListener(valueJSON.eventTypes.click, (e) => {
+        e.preventDefault();
+        resetTimer();
+        containerDiv.innerHTML = valueJSON.emptyString;
+        overLayDiv.remove();
+        boardHeight = 0;
+        boardLength = 0;
+        numberOfFilledSquares = 0;
+        numberOfElements = 0;
+        globalArray = [];
+        numArray = [];
+        firstScreenLoad(containerDiv);
+        boardLengthInput = undefined;
+    });
 
     overLayDiv.appendChild(popupDiv);
     popupDiv.appendChild(startOverButton);
@@ -390,10 +536,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.body.appendChild(ttileH1);
 
-    const containerDiv = document.createElement(divString);
-
-    generateBoard(valueJSON.board, containerDiv);
-    populateHorizontalGroups();
-    populateVerticalGroups();
-    createGameOptions(containerDiv);
+    containerDiv = document.createElement(divString);
+    containerDiv.classList.add(valueJSON.classNames.container);
+    firstScreenLoad(containerDiv);
+    document.body.appendChild(containerDiv);
 });
